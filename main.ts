@@ -24,6 +24,7 @@ function main(): void {
   if (data.length < PNG_SIGNATURE.length || !data.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
     fail(`entry.png does not start with the PNG signature: ${source}`);
   }
+  if (data.length > 1048576) fail(`entry.png is larger than 1 MiB: ${data.length} bytes`);
 
   mkdirSync(outputDir, { recursive: true });
   const destination = join(outputDir, "entry.png");
